@@ -13,7 +13,7 @@ import { enqueueWebhook } from './webhooks.js';
  */
 export const CHARGE_STATUS = ['pending', 'settled', 'consumed', 'expired'];
 
-export function createMerchant(db, { name, sellerId, webhookUrl, affiliateId, plan }) {
+export async function createMerchant(db, { name, sellerId, webhookUrl, affiliateId, plan, platform, platformShop, platformToken }) {
   const merchant = {
     id: `mch_${randomBytes(8).toString('hex')}`,
     name,
@@ -23,25 +23,29 @@ export function createMerchant(db, { name, sellerId, webhookUrl, affiliateId, pl
     webhook_secret: `whsec_${randomBytes(24).toString('hex')}`,
     affiliate_id: affiliateId ?? process.env.QPAY_AFFILIATE_ID ?? null,
     plan: plan ?? 'starter',
+    platform: platform ?? null,
+    platform_shop: platformShop ?? null,
+    platform_token: platformToken ?? null,
     created_at: Date.now(),
   };
-  db.prepare(
+  await db.run(
     `INSERT INTO merchants (id, name, seller_id, api_key, webhook_url,
-       webhook_secret, affiliate_id, plan, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(
-    merchant.id, merchant.name, merchant.seller_id, merchant.api_key,
-    merchant.webhook_url, merchant.webhook_secret, merchant.affiliate_id,
-    merchant.plan, merchant.created_at,
+       webhook_secret, affiliate_id, plan, platform, platform_shop,
+       platform_token, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [merchant.id, merchant.name, merchant.seller_id, merchant.api_key,
+      merchant.webhook_url, merchant.webhook_secret, merchant.affiliate_id,
+      merchant.plan, merchant.platform, merchant.platform_shop,
+      merchant.platform_token, merchant.created_at],
   );
   return merchant;
 }
 
-export function merchantByApiKey(db, apiKey) {
+export async function merchantByApiKey(db, apiKey) {
   if (typeof apiKey !== 'string' || !apiKey.startsWith('sk_')) return null;
   // Compare in constant time against every key so a timing signal cannot
   // confirm a prefix. The key set is small; this stays cheap.
-  const candidates = db.prepare('SELECT * FROM merchants').all();
+  const candidates = await db.all('SELECT * FROM merchants');
   const given = Buffer.from(apiKey);
   let found = null;
   for (const m of candidates) {
@@ -90,20 +94,19 @@ export async function createCharge(db, chain, merchant, { amountQu, resourceId, 
     settled_at: null,
     consumed_at: null,
   };
-  db.prepare(
+  await db.run(
     `INSERT INTO charges (id, merchant_id, resource_id, nonce, payer_id, receipt_key,
        amount_qu, fee_qu, net_qu, rate_permille, status, epoch, metadata, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(
-    row.id, row.merchant_id, row.resource_id, row.nonce, row.payer_id, row.receipt_key,
-    row.amount_qu, row.fee_qu, row.net_qu, row.rate_permille, row.status, row.epoch,
-    row.metadata, row.created_at,
+    [row.id, row.merchant_id, row.resource_id, row.nonce, row.payer_id, row.receipt_key,
+      row.amount_qu, row.fee_qu, row.net_qu, row.rate_permille, row.status, row.epoch,
+      row.metadata, row.created_at],
   );
   return { ...row, quote: q };
 }
 
-export function getCharge(db, id) {
-  return db.prepare('SELECT * FROM charges WHERE id = ?').get(id) ?? null;
+export async function getCharge(db, id) {
+  return db.get('SELECT * FROM charges WHERE id = ?', [id]);
 }
 
 /**
@@ -118,12 +121,12 @@ export async function reconcile(db, chain, charge) {
     if (!charge.payer_id) return charge.status; // payer still unknown
     key = await chain.computeReceiptKey({
       payer: charge.payer_id,
-      seller: db.prepare('SELECT seller_id FROM merchants WHERE id = ?')
-        .get(charge.merchant_id).seller_id,
+      seller: (await db.get('SELECT seller_id FROM merchants WHERE id = ?',
+        [charge.merchant_id])).seller_id,
       resourceId: charge.resource_id,
       nonce: BigInt(charge.nonce),
     });
-    db.prepare('UPDATE charges SET receipt_key = ? WHERE id = ?').run(key, charge.id);
+    await db.run('UPDATE charges SET receipt_key = ? WHERE id = ?', [key, charge.id]);
     charge.receipt_key = key;
   }
 
@@ -134,8 +137,8 @@ export async function reconcile(db, chain, charge) {
     // The contract prunes receipts after RECEIPT_RETENTION_EPOCHS. Past that
     // window an absent receipt means "never paid", not "not yet".
     if (charge.status === 'pending' && epoch > charge.epoch + RECEIPT_RETENTION_EPOCHS) {
-      db.prepare("UPDATE charges SET status = 'expired' WHERE id = ?").run(charge.id);
-      enqueueWebhook(db, charge, 'charge.expired', { reason: 'receipt_window_elapsed' });
+      await db.run("UPDATE charges SET status = 'expired' WHERE id = ?", [charge.id]);
+      await enqueueWebhook(db, charge, 'charge.expired', { reason: 'receipt_window_elapsed' });
       return 'expired';
     }
     return charge.status;
@@ -144,19 +147,20 @@ export async function reconcile(db, chain, charge) {
   if (receipt.amount < BigInt(charge.amount_qu)) {
     // Underpaid: the receipt exists but is not what we quoted. Flag it rather
     // than releasing the goods.
-    enqueueWebhook(db, charge, 'charge.underpaid', {
+    await enqueueWebhook(db, charge, 'charge.underpaid', {
       expected: charge.amount_qu, received: receipt.amount.toString(),
     });
     return charge.status;
   }
 
   if (charge.status === 'pending') {
-    db.prepare(
+    await db.run(
       `UPDATE charges SET status = 'settled', settled_at = ?, fee_qu = ?, net_qu = ?
        WHERE id = ?`,
-    ).run(Date.now(), receipt.fee.toString(),
-      (receipt.amount - receipt.fee).toString(), charge.id);
-    enqueueWebhook(db, charge, 'charge.settled', {
+      [Date.now(), receipt.fee.toString(),
+        (receipt.amount - receipt.fee).toString(), charge.id],
+    );
+    await enqueueWebhook(db, charge, 'charge.settled', {
       amountQu: receipt.amount.toString(),
       feeQu: receipt.fee.toString(),
       netQu: (receipt.amount - receipt.fee).toString(),
@@ -166,17 +170,18 @@ export async function reconcile(db, chain, charge) {
   }
 
   if (receipt.consumed && charge.status === 'settled') {
-    db.prepare("UPDATE charges SET status = 'consumed', consumed_at = ? WHERE id = ?")
-      .run(Date.now(), charge.id);
-    enqueueWebhook(db, charge, 'charge.consumed', { receiptKey: key });
+    await db.run("UPDATE charges SET status = 'consumed', consumed_at = ? WHERE id = ?",
+      [Date.now(), charge.id]);
+    await enqueueWebhook(db, charge, 'charge.consumed', { receiptKey: key });
     return 'consumed';
   }
   return charge.status;
 }
 
-export function pendingCharges(db, limit = 200) {
-  return db.prepare(
+export async function pendingCharges(db, limit = 200) {
+  return db.all(
     `SELECT * FROM charges WHERE status IN ('pending', 'settled')
      ORDER BY created_at LIMIT ?`,
-  ).all(limit);
+    [limit],
+  );
 }

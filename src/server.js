@@ -14,6 +14,11 @@ const json = (res, code, body) => {
 };
 
 async function readJson(req, limit = 64 * 1024) {
+  // Vercel's Node runtime parses the body before the handler runs, leaving an
+  // already-consumed stream. Iterating it there would hang forever.
+  if (req.body !== undefined && req.body !== null) {
+    return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body;
+  }
   let size = 0;
   const chunks = [];
   for await (const chunk of req) {
@@ -24,7 +29,7 @@ async function readJson(req, limit = 64 * 1024) {
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString()) : {};
 }
 
-export function createApp({ db = openStore(), chain = new QubicRpc() } = {}) {
+export function createHandler({ db, chain = new QubicRpc() } = {}) {
   const routes = [];
   const route = (method, pattern, handler) =>
     routes.push({ method, pattern, handler });
@@ -55,7 +60,7 @@ export function createApp({ db = openStore(), chain = new QubicRpc() } = {}) {
     if (!body.name || !body.sellerId) {
       return { code: 400, body: { error: 'name and sellerId are required' } };
     }
-    return { code: 201, body: createMerchant(db, body) };
+    return { code: 201, body: await createMerchant(db, body) };
   });
 
   route('POST', /^\/v1\/charges$/, async (_m, req, merchant) => {
@@ -80,33 +85,34 @@ export function createApp({ db = openStore(), chain = new QubicRpc() } = {}) {
   });
 
   route('GET', /^\/v1\/charges\/([\w]+)$/, async (m, _req, merchant) => {
-    const charge = getCharge(db, m[1]);
+    const charge = await getCharge(db, m[1]);
     if (!charge || charge.merchant_id !== merchant.id) {
       return { code: 404, body: { error: 'no such charge' } };
     }
     await reconcile(db, chain, charge);
-    return { code: 200, body: getCharge(db, m[1]) };
+    return { code: 200, body: await getCharge(db, m[1]) };
   });
 
   // Attach the payer once the wallet connects, then check immediately.
   route('POST', /^\/v1\/charges\/([\w]+)\/payer$/, async (m, req, merchant) => {
     const { payerId } = await readJson(req);
-    const charge = getCharge(db, m[1]);
+    const charge = await getCharge(db, m[1]);
     if (!charge || charge.merchant_id !== merchant.id) {
       return { code: 404, body: { error: 'no such charge' } };
     }
-    db.prepare('UPDATE charges SET payer_id = ? WHERE id = ?').run(payerId, charge.id);
+    await db.run('UPDATE charges SET payer_id = ? WHERE id = ?', [payerId, charge.id]);
     charge.payer_id = payerId;
     await reconcile(db, chain, charge);
-    return { code: 200, body: getCharge(db, m[1]) };
+    return { code: 200, body: await getCharge(db, m[1]) };
   });
 
   // Revenue the affiliate link has earned, straight from settled volume.
   route('GET', /^\/v1\/affiliate\/earnings$/, async (_m, _req, merchant) => {
-    const row = db.prepare(
-      `SELECT COALESCE(SUM(CAST(amount_qu AS INTEGER)), 0) AS volume, COUNT(*) AS n
+    const row = await db.get(
+      `SELECT COALESCE(SUM(CAST(amount_qu AS BIGINT)), 0) AS volume, COUNT(*) AS n
        FROM charges WHERE merchant_id = ? AND status IN ('settled', 'consumed')`,
-    ).get(merchant.id);
+      [merchant.id],
+    );
     return {
       code: 200,
       body: {
@@ -120,7 +126,7 @@ export function createApp({ db = openStore(), chain = new QubicRpc() } = {}) {
 
   const AUTH_FREE = new Set(['/health', '/v1/quote', '/v1/merchants']);
 
-  return createServer(async (req, res) => {
+  return async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
       const hit = routes.find(
@@ -131,7 +137,7 @@ export function createApp({ db = openStore(), chain = new QubicRpc() } = {}) {
       let merchant = null;
       if (!AUTH_FREE.has(url.pathname)) {
         const auth = req.headers.authorization ?? '';
-        merchant = merchantByApiKey(db, auth.replace(/^Bearer\s+/i, ''));
+        merchant = await merchantByApiKey(db, auth.replace(/^Bearer\s+/i, ''));
         if (!merchant) return json(res, 401, { error: 'invalid api key' });
       }
       const { code, body } = await hit.handler(
@@ -141,10 +147,16 @@ export function createApp({ db = openStore(), chain = new QubicRpc() } = {}) {
     } catch (err) {
       return json(res, 400, { error: String(err.message ?? err) });
     }
-  });
+  };
+}
+
+/** Node server wrapper — used by `npm start` and by the tests. */
+export function createApp(opts = {}) {
+  return createServer(createHandler(opts));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const port = Number(process.env.PORT ?? 8787);
-  createApp().listen(port, () => console.log(`qpay-gateway on :${port}`));
+  const db = await openStore();
+  createApp({ db }).listen(port, () => console.log(`qpay-gateway on :${port}`));
 }

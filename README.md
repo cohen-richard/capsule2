@@ -24,12 +24,15 @@ deliberate: it keeps the product out of money-transmission territory.
 ## Run it
 
 ```bash
-npm test                 # 13 tests, no node required (MockChain)
+npm install
+npm test                       # 19 tests, no Qubic node and no Postgres needed
 QPAY_ADMIN_KEY=… npm start     # API on :8787
 npm run watcher                # chain reconciliation + webhook delivery
+npm run revenue                # revenue model, from the contract's own math
 ```
 
-Node 22.5+ (uses `node:sqlite`). Zero runtime dependencies.
+Node 22.5+. One runtime dependency (`pg`), and only when deployed on Postgres —
+local dev and the whole test suite run on `node:sqlite`.
 
 ## API
 
@@ -64,6 +67,40 @@ import { verify } from './src/core/webhooks.js';
 verify(process.env.WHSEC, rawBody, req.headers['qpay-signature']);
 ```
 
+## Deploy
+
+**Vercel** (serverless: Postgres instead of SQLite, cron instead of the
+watcher loop) — see [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md).
+
+```bash
+vercel postgres create qpay
+vercel env add CRON_SECRET QPAY_ADMIN_KEY QPAY_CONTRACT_INDEX
+vercel deploy --prod
+```
+
+The router is shared: `createHandler()` backs both `node:http` and the Vercel
+functions, so there is no second implementation to keep in sync.
+
+⚠️ Vercel **Hobby caps crons at once per day**, which would delay payment
+confirmation by up to 24h. Vercel Pro ($20/mo), an external cron hitting
+`/api/cron/reconcile`, or polling `GET /v1/charges/:id` (which reconciles
+on read) are the three ways out.
+
+## Shopify
+
+`orders/create` → open a charge → buyer pays → receipt settles → the order is
+marked paid through the Admin API.
+
+**Scope limit, stated up front:** Shopify's native checkout only accepts a
+third-party payment method from an approved Payments App Provider — an
+application and review, not something an app can shortcut. This integrates as a
+**manual/offsite payment method**, so the buyer pays outside Shopify's
+checkout. That is a real UX step; budget for it before pitching merchants.
+
+Webhook HMAC is verified over the raw bytes (`bodyParser: false`), duplicate
+deliveries never open a second charge, and a stale oracle price refuses to
+quote rather than guessing.
+
 ## Layout
 
 ```
@@ -73,8 +110,12 @@ src/chain/rpc.js       Qubic RPC adapter — the ONLY file that knows the node A
 src/chain/mock.js      in-memory chain for tests
 src/core/charges.js    charge lifecycle and reconciliation
 src/core/webhooks.js   HMAC signing, queue, backoff
-src/server.js          HTTP API
-src/watcher.js         reconciliation loop
+src/core/store.js      async storage adapter: sqlite (dev) | postgres (prod)
+src/platforms/shopify.js  order -> charge -> mark paid
+src/server.js          HTTP router, shared by node:http and Vercel
+src/watcher.js         reconciliation pass (loop locally, cron on Vercel)
+api/                   Vercel functions
+scripts/revenue.js     revenue model
 ```
 
 ## Before going live — must verify
@@ -92,4 +133,11 @@ Also unimplemented on purpose: the gateway never builds or signs a `Pay`
 transaction. The payer's wallet does, from `payInstruction`. Adding signing
 here would mean holding keys, which is the thing this design avoids.
 
-See [docs/BUSINESS.md](docs/BUSINESS.md) for the revenue model.
+## Money
+
+[docs/REVENUS.md](docs/REVENUS.md) — three scenarios, costs subtracted, run
+`npm run revenue` to change the assumptions. Short version: profitable from the
+first Pro merchant, ~47 of them to replace a $5k/mo salary, and the affiliate
+line is under 20% of revenue even at scale — the business is the subscription.
+
+[docs/BUSINESS.md](docs/BUSINESS.md) — positioning and regulatory scope.

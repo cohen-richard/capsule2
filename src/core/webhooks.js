@@ -7,18 +7,25 @@ function backoffMs(attempt) {
   return Math.min(5_000 * 5 ** attempt, 6 * 60 * 60 * 1000);
 }
 
-export function enqueueWebhook(db, charge, type, data) {
+// Monotonic ordering key. Two events created in the same millisecond still
+// keep their insertion order, which the implicit rowid used to give us and
+// Postgres does not.
+let seqCounter = 0;
+const nextSeq = () => Date.now() * 1000 + (seqCounter++ % 1000);
+
+export async function enqueueWebhook(db, charge, type, data) {
   const payload = JSON.stringify({
     id: `evt_${randomUUID().replaceAll('-', '')}`,
     type,
     created: Date.now(),
     data: { chargeId: charge.id, resourceId: charge.resource_id, ...data },
   });
-  db.prepare(
-    `INSERT INTO webhook_events (id, merchant_id, charge_id, type, payload, next_try_at)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-  ).run(`whe_${randomUUID().replaceAll('-', '')}`, charge.merchant_id, charge.id,
-    type, payload, Date.now());
+  await db.run(
+    `INSERT INTO webhook_events (id, merchant_id, charge_id, type, payload, next_try_at, seq)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [`whe_${randomUUID().replaceAll('-', '')}`, charge.merchant_id, charge.id,
+      type, payload, Date.now(), nextSeq()],
+  );
 }
 
 /**
@@ -48,13 +55,14 @@ export function verify(secret, payload, header, toleranceMs = 5 * 60 * 1000) {
 }
 
 /** Deliver every due event once. Returns how many were delivered. */
-export async function flushWebhooks(db, { fetchImpl = globalThis.fetch, now = Date.now() } = {}) {
-  const due = db.prepare(
+export async function flushWebhooks(db, { fetchImpl = globalThis.fetch, now = Date.now(), limit = 100 } = {}) {
+  const due = await db.all(
     `SELECT e.*, m.webhook_url, m.webhook_secret
      FROM webhook_events e JOIN merchants m ON m.id = e.merchant_id
      WHERE e.delivered_at IS NULL AND e.next_try_at <= ? AND e.attempts < ?
-     ORDER BY e.next_try_at LIMIT 100`,
-  ).all(now, MAX_ATTEMPTS);
+     ORDER BY e.next_try_at LIMIT ?`,
+    [now, MAX_ATTEMPTS, limit],
+  );
 
   let delivered = 0;
   for (const evt of due) {
@@ -70,14 +78,17 @@ export async function flushWebhooks(db, { fetchImpl = globalThis.fetch, now = Da
         signal: AbortSignal.timeout(10_000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      db.prepare('UPDATE webhook_events SET delivered_at = ?, attempts = attempts + 1 WHERE id = ?')
-        .run(Date.now(), evt.id);
+      await db.run(
+        'UPDATE webhook_events SET delivered_at = ?, attempts = attempts + 1 WHERE id = ?',
+        [Date.now(), evt.id],
+      );
       delivered++;
     } catch (err) {
-      db.prepare(
+      await db.run(
         `UPDATE webhook_events SET attempts = attempts + 1, next_try_at = ?, last_error = ?
          WHERE id = ?`,
-      ).run(now + backoffMs(evt.attempts), String(err.message ?? err), evt.id);
+        [now + backoffMs(evt.attempts), String(err.message ?? err), evt.id],
+      );
     }
   }
   return delivered;
