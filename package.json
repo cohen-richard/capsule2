@@ -1,0 +1,14 @@
+{
+  "name": "qpay-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Merchant payment gateway on top of the Qubic QPayhub smart contract",
+  "type": "module",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --experimental-sqlite src/server.js",
+    "watcher": "node --experimental-sqlite src/watcher.js",
+    "test": "node --experimental-sqlite --test test/*.test.js"
+  },
+  "license": "UNLICENSED"
+}
