@@ -4,11 +4,14 @@ title: "IA de confiance en 2027 : guide de conformité et gouvernance"
 description: "IA de confiance en 2027 : AI Act, gestion des risques, transparence, audit et gouvernance. La méthode pas à pas pour déployer une IA fiable et conforme."
 slug: ia-de-confiance-2027-guide-conformite-gouvernance
 keywords: "IA de confiance 2027, AI Act, conformité IA, gouvernance IA, audit IA, IA responsable, gestion des risques IA"
+image: images/trust-ai-com-1.jpg
 lang: fr
 date: 2027-01-01
 ---
 
 # IA de confiance en 2027 : le guide complet de la conformité et de la gouvernance
+
+![Confiance entre l'humain et l'intelligence artificielle](images/trust-ai-com-1.jpg)
 
 L'intelligence artificielle est sortie des laboratoires pour s'installer dans les décisions quotidiennes des entreprises : trier des candidatures, répondre à des clients, détecter une fraude, rédiger un contrat, prioriser un dossier. À mesure que son rôle grandit, une question prend le pas sur toutes les autres : peut-on lui faire confiance ? Et, plus concrètement : pouvez-vous démontrer à un client, à un régulateur ou à un juge que votre système mérite cette confiance ?
 
@@ -103,6 +106,8 @@ Documentez la réponse et le raisonnement. En cas de contrôle, pouvoir montrer 
 
 ## Les sept piliers d'une IA digne de confiance
 
+![Sécurité et robustesse d'un système d'IA](images/trust-ai-com-4.jpg)
+
 Les lignes directrices européennes identifient sept exigences. Elles constituent une excellente grille de lecture, au-delà de toute obligation légale.
 
 ### 1. Action humaine et contrôle humain
@@ -134,6 +139,8 @@ L'impact sur l'emploi, sur l'information, sur la consommation d'énergie fait pa
 Quelqu'un répond du système. Des mécanismes existent pour signaler un problème, le corriger, réparer le préjudice. Les décisions sont documentées et auditables.
 
 ## Construire sa gouvernance en huit étapes
+
+![Comité de gouvernance de l'IA en réunion](images/trust-ai-com-2.jpg)
 
 ### Étape 1 : nommer un responsable et un comité
 
@@ -182,6 +189,8 @@ L'IA générative introduit des risques propres qu'une gouvernance classique des
 **Les agents autonomes.** Dès qu'un système peut agir, appliquez quatre principes : le moindre privilège (il n'accède qu'à ce dont il a besoin), la validation humaine pour les actions irréversibles ou coûteuses, la journalisation de chaque action, et un bouton d'arrêt qui fonctionne.
 
 ## Auditer et prouver
+
+![Audit de conformité d'un système d'IA](images/trust-ai-com-3.jpg)
 
 La confiance se démontre. Constituez un dossier par système, tenu à jour, contenant :
 
