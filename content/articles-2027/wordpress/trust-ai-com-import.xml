@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+<title>trust-ai.com</title>
+<link>https://trust-ai.com</link>
+<language>fr-FR</language>
+<wp:wxr_version>1.2</wp:wxr_version>
+<wp:base_site_url>https://trust-ai.com</wp:base_site_url>
+<wp:base_blog_url>https://trust-ai.com</wp:base_blog_url>
+<item>
+<title><![CDATA[IA de confiance en 2027 : le guide complet de la conformité et de la gouvernance]]></title>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>L'intelligence artificielle est sortie des laboratoires pour s'installer dans les décisions quotidiennes des entreprises : trier des candidatures, répondre à des clients, détecter une fraude, rédiger un contrat, prioriser un dossier. À mesure que son rôle grandit, une question prend le pas sur toutes les autres : peut-on lui faire confiance ? Et, plus concrètement : pouvez-vous démontrer à un client, à un régulateur ou à un juge que votre système mérite cette confiance ?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>En 2027, la confiance dans l'IA n'est plus un sujet de charte éthique affichée dans un hall. C'est une exigence réglementaire, un critère d'achat et un avantage concurrentiel. Ce guide explique ce que recouvre l'IA de confiance, ce que le cadre européen attend des organisations, et comment bâtir une gouvernance qui tient dans la durée. Il s'adresse aux dirigeants, aux responsables conformité, aux délégués à la protection des données, aux directions techniques et aux équipes produit. Il fournit des repères et une méthode ; il ne remplace pas l'analyse juridique de votre situation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sommaire</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Qu'est-ce qu'une IA de confiance ?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Pourquoi 2027 est une année charnière</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Le règlement européen sur l'IA en clair</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Quel est votre rôle : fournisseur ou déployeur ?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Classer vos systèmes par niveau de risque</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Les sept piliers d'une IA digne de confiance</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Construire sa gouvernance en huit étapes</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Le cas particulier de l'IA générative et des agents</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Auditer et prouver</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Normes et référentiels utiles</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Les erreurs fréquentes</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>FAQ</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qu'est-ce qu'une IA de confiance ?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Une IA de confiance est un système dont on peut raisonnablement attendre qu'il fasse ce pour quoi il a été conçu, dans des limites connues, sans causer de préjudice injustifié, et dont le fonctionnement peut être expliqué, contrôlé et corrigé. La définition tient en trois exigences, formulées dès 2019 par le groupe d'experts de haut niveau de la Commission européenne : une IA licite, éthique et robuste.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Licite</strong> : elle respecte les lois applicables, de la protection des données au droit de la consommation en passant par la non-discrimination.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Éthique</strong> : elle respecte les droits fondamentaux et les valeurs que la société attend, même là où la loi est silencieuse.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Robuste</strong> : elle fonctionne de façon fiable et sûre, y compris dans des conditions imprévues ou face à des tentatives de détournement.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>La confiance n'est pas une propriété du modèle seul. Un excellent modèle déployé sans supervision, sur des données inadaptées, pour un usage qu'il n'était pas censé couvrir, n'est pas digne de confiance. C'est le système complet qui compte : données, modèle, interface, utilisateurs, procédures, contrôles.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Pourquoi 2027 est une année charnière</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Trois mouvements convergent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Le cadre réglementaire entre dans sa phase d'application.</strong> Le règlement européen sur l'intelligence artificielle, entré en vigueur en août 2024, s'applique par étapes. Les pratiques interdites et l'obligation de formation des équipes sont applicables depuis février 2025 ; les obligations visant les modèles d'IA à usage général depuis août 2025 ; d'autres obligations, dont celles concernant la transparence et les systèmes à haut risque, suivent selon un calendrier échelonné qui a fait l'objet de propositions d'ajustement. Vérifiez les dates applicables à votre cas sur les sources officielles : c'est précisément parce que le calendrier a bougé qu'il ne faut pas s'en remettre à un résumé.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Les acheteurs exigent des preuves.</strong> Les grandes entreprises et les acheteurs publics intègrent des questionnaires sur l'IA dans leurs appels d'offres : origine des données, tests réalisés, supervision humaine, gestion des incidents. Un fournisseur incapable de répondre est écarté.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Les systèmes agissent.</strong> Les agents d'IA ne se contentent plus de suggérer : ils exécutent des tâches, enchaînent des actions, accèdent à des outils. Le risque change de nature. Une réponse fausse est un problème ; une action fausse, exécutée automatiquement, en est un autre.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Le règlement européen sur l'IA en clair</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le règlement repose sur une logique simple : plus le risque est élevé, plus les obligations sont lourdes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Niveau de risque</th><th>Exemples</th><th>Régime</th></tr></thead><tbody><tr><td>Inacceptable</td><td>Notation sociale, manipulation exploitant des vulnérabilités, certaines formes de reconnaissance des émotions au travail ou à l'école</td><td>Interdit</td></tr><tr><td>Élevé</td><td>Recrutement et gestion du personnel, accès au crédit, éducation, services essentiels, certaines applications dans la santé ou la justice, composants de sécurité de produits réglementés</td><td>Obligations strictes avant et après la mise sur le marché</td></tr><tr><td>Limité</td><td>Agents conversationnels, contenus générés ou modifiés par IA</td><td>Obligations de transparence</td></tr><tr><td>Minimal</td><td>Filtres anti-spam, recommandations simples</td><td>Pas d'obligation spécifique, bonnes pratiques encouragées</td></tr></tbody>
+</table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>À côté de cette pyramide, le texte encadre spécifiquement les <strong>modèles d'IA à usage général</strong>, c'est-à-dire les grands modèles sur lesquels sont bâties de nombreuses applications : documentation technique, informations pour les intégrateurs, respect du droit d'auteur, et obligations renforcées pour les modèles présentant un risque systémique.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Ce que le règlement exige pour un système à haut risque</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sans entrer dans le détail de chaque article, les exigences forment un ensemble cohérent :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>un système de gestion des risques tenu à jour tout au long du cycle de vie ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>une gouvernance des données : pertinence, représentativité, examen des biais possibles ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>une documentation technique complète ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>la journalisation automatique des événements pour assurer la traçabilité ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>une information claire des utilisateurs sur les capacités et les limites ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>un contrôle humain effectif ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>un niveau approprié d'exactitude, de robustesse et de cybersécurité ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>un système de gestion de la qualité, une évaluation de conformité et une surveillance après commercialisation.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Les sanctions prévues sont dissuasives et proportionnées au chiffre d'affaires. Mais le premier risque, pour la plupart des organisations, n'est pas l'amende : c'est la perte d'un marché ou d'une réputation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Quel est votre rôle : fournisseur ou déployeur ?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Vos obligations dépendent de votre position dans la chaîne.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Le fournisseur</strong> développe un système d'IA, ou le fait développer, et le met sur le marché ou en service sous son nom. Il porte l'essentiel des obligations de conception.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Le déployeur</strong> utilise un système d'IA dans le cadre de son activité professionnelle. Il doit notamment l'utiliser conformément à la notice, assurer un contrôle humain par des personnes compétentes, surveiller le fonctionnement, informer les personnes concernées dans certains cas et conserver les journaux.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>L'importateur et le distributeur</strong> ont des obligations de vérification.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Point de vigilance : un déployeur peut devenir fournisseur sans s'en rendre compte, par exemple s'il appose sa marque sur un système, le modifie substantiellement ou en change la finalité pour un usage à haut risque. La plupart des entreprises sont déployeuses pour certains outils et fournisseuses pour d'autres. D'où la nécessité de commencer par un inventaire.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Classer vos systèmes par niveau de risque</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>La classification ne dépend pas de la technologie mais de l'usage. Le même modèle de langage peut servir à reformuler un courriel, usage à risque minimal, ou à présélectionner des candidats, usage à haut risque.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Pour chaque système, posez cinq questions :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>À quoi sert-il exactement ?</strong> Décrivez la finalité en une phrase.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Qui est affecté par ses résultats ?</strong> Salariés, clients, candidats, patients, citoyens.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Quelle décision influence-t-il ?</strong> Et cette décision a-t-elle un effet juridique ou significatif sur une personne ?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>L'usage figure-t-il dans les domaines à haut risque listés par le règlement ?</strong></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Une personne interagit-elle directement avec le système, ou reçoit-elle un contenu généré ?</strong> Si oui, des obligations de transparence s'appliquent.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Documentez la réponse et le raisonnement. En cas de contrôle, pouvoir montrer que la question a été posée et tranchée de bonne foi compte énormément.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les sept piliers d'une IA digne de confiance</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Les lignes directrices européennes identifient sept exigences. Elles constituent une excellente grille de lecture, au-delà de toute obligation légale.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. Action humaine et contrôle humain</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>L'IA doit servir la décision humaine, pas s'y substituer sans garde-fou. Le contrôle humain n'est réel que si la personne a la compétence, le temps, l'information et l'autorité pour contredire la machine. Un opérateur qui valide deux cents recommandations à l'heure ne contrôle rien.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. Robustesse technique et sécurité</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le système résiste aux erreurs, aux entrées inattendues et aux attaques : injection d'instructions, empoisonnement de données, extraction d'informations. Il dispose d'un plan de repli quand il échoue.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Respect de la vie privée et gouvernance des données</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Minimisation des données, base légale, durées de conservation, sécurité, droits des personnes. Le RGPD s'applique pleinement aux systèmes d'IA qui traitent des données personnelles, et une analyse d'impact est souvent requise.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Transparence</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Trois niveaux : dire qu'on utilise une IA ; expliquer, dans un langage adapté, comment un résultat a été obtenu ; tracer les données, les versions et les décisions pour pouvoir reconstituer ce qui s'est passé.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. Diversité, non-discrimination et équité</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un système apprend sur des données qui reflètent le passé, biais compris. Mesurez les écarts de performance entre groupes, traitez-les, et recommencez après chaque mise à jour. L'équité ne se décrète pas, elle se teste.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">6. Bien-être sociétal et environnemental</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>L'impact sur l'emploi, sur l'information, sur la consommation d'énergie fait partie de l'évaluation. Choisir un modèle proportionné au besoin est aussi une décision de responsabilité.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">7. Responsabilité</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Quelqu'un répond du système. Des mécanismes existent pour signaler un problème, le corriger, réparer le préjudice. Les décisions sont documentées et auditables.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Construire sa gouvernance en huit étapes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 1 : nommer un responsable et un comité</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Désignez une personne qui porte le sujet, avec un mandat de la direction. Entourez-la d'un comité réunissant juridique, conformité, sécurité, données, métiers et ressources humaines. Sans responsable identifié, la gouvernance reste un document.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 2 : inventorier tous les usages</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Recensez les systèmes développés en interne, les outils achetés, les fonctions d'IA intégrées dans vos logiciels existants et les usages non déclarés par les équipes. Ce dernier point, souvent appelé IA fantôme, est la principale source de surprise : des salariés utilisent des assistants grand public avec des données de l'entreprise, sans cadre.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 3 : classer et prioriser</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Appliquez la grille de risque à chaque usage. Concentrez l'effort sur les systèmes à haut risque et sur ceux qui touchent directement des clients.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 4 : écrire une politique d'usage</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Courte, lisible, applicable : quels outils sont autorisés, quelles données ne doivent jamais y être saisies, quels usages nécessitent une validation, comment déclarer un nouveau projet, quoi faire en cas d'incident.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 5 : intégrer le contrôle dans le cycle de vie</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Avant le lancement : analyse de risques, analyse d'impact sur la protection des données si nécessaire, tests de performance, de biais et de sécurité, validation formelle. Après le lancement : surveillance, revue périodique, gestion des versions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 6 : encadrer les fournisseurs</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Vos contrats doivent prévoir : la documentation fournie, l'usage de vos données, la localisation des traitements, la notification des incidents et des changements de modèle, les droits d'audit, la répartition des responsabilités.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 7 : former</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le règlement impose aux organisations de veiller à un niveau suffisant de maîtrise de l'IA chez les personnes qui l'utilisent. Au-delà de l'obligation, c'est la mesure la plus rentable : la majorité des incidents viennent d'un mauvais usage, pas d'un mauvais modèle. Adaptez la formation aux rôles : sensibilisation pour tous, approfondissement pour ceux qui conçoivent, achètent ou supervisent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Étape 8 : préparer la gestion des incidents</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Définissez ce qu'est un incident d'IA, qui prévenir, comment suspendre un système, comment informer les personnes affectées et, le cas échéant, les autorités. Testez la procédure avant d'en avoir besoin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Le cas particulier de l'IA générative et des agents</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>L'IA générative introduit des risques propres qu'une gouvernance classique des modèles ne couvre pas.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Les réponses fausses mais plausibles.</strong> Un modèle de langage peut produire une affirmation inexacte avec aplomb. Réponses ancrées dans vos documents, citations des sources, relecture humaine pour les contenus à enjeu : ces mesures réduisent le risque sans l'éliminer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>L'injection d'instructions.</strong> Un document, un courriel ou une page web peut contenir un texte conçu pour détourner le comportement du modèle. Tout contenu externe doit être traité comme non fiable, et les actions sensibles doivent exiger une validation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>La fuite de données.</strong> Ce qui est saisi dans un outil peut être conservé ou réutilisé selon les conditions du service. Vérifiez-les et cloisonnez les accès.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Le droit d'auteur et les contenus synthétiques.</strong> Les contenus générés ou modifiés par IA, en particulier les hypertrucages, sont soumis à des obligations de signalement. Mettez en place un marquage et une politique claire.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Les agents autonomes.</strong> Dès qu'un système peut agir, appliquez quatre principes : le moindre privilège (il n'accède qu'à ce dont il a besoin), la validation humaine pour les actions irréversibles ou coûteuses, la journalisation de chaque action, et un bouton d'arrêt qui fonctionne.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Auditer et prouver</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>La confiance se démontre. Constituez un dossier par système, tenu à jour, contenant :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>la fiche descriptive : finalité, responsable, utilisateurs, personnes affectées ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>la classification de risque et sa justification ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>la description des données d'entraînement et de test ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>les résultats des évaluations : performance, biais, robustesse, sécurité ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>les mesures de contrôle humain ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>les versions et l'historique des changements ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>les incidents et leur traitement ;</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>les contrats et attestations des fournisseurs.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Tester sérieusement</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Performance</strong> : sur des données représentatives de l'usage réel, pas seulement sur le jeu de test du fournisseur.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Équité</strong> : comparaison des taux d'erreur entre groupes pertinents.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Robustesse</strong> : entrées dégradées, cas limites, données hors distribution.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Sécurité</strong> : exercices d'attaque simulée menés par une équipe distincte de celle qui a conçu le système.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Dérive</strong> : surveillance continue, car un système qui fonctionnait hier peut se dégrader quand le monde change.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Un audit indépendant, interne ou externe, apporte un regard que l'équipe projet ne peut pas avoir sur son propre travail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Normes et référentiels utiles</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Vous n'avez pas à tout inventer. Plusieurs cadres reconnus structurent la démarche :</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>ISO/IEC 42001</strong> : norme de système de management de l'IA, certifiable, qui organise la gouvernance comme l'ISO 27001 organise la sécurité de l'information.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>ISO/IEC 23894</strong> : lignes directrices pour la gestion des risques liés à l'IA.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Le cadre de gestion des risques de l'IA du NIST</strong> : référentiel américain, gratuit et pragmatique, organisé autour de quatre fonctions : gouverner, cartographier, mesurer, gérer.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Les lignes directrices européennes pour une IA digne de confiance</strong> et leur liste d'évaluation.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Les normes harmonisées européennes</strong> en cours d'élaboration, qui donneront une présomption de conformité au règlement.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Les recommandations des autorités de protection des données</strong>, dont la CNIL en France, sur l'articulation entre IA et RGPD.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Une certification ne garantit pas qu'un système est sans défaut. Elle atteste qu'une organisation s'est dotée de processus pour identifier et traiter ses risques, ce qui est déjà beaucoup.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les erreurs fréquentes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Réduire le sujet au juridique.</strong> La conformité sans tests techniques est une façade.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Réduire le sujet à la technique.</strong> Un modèle performant utilisé hors de son cadre reste dangereux.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Ignorer l'IA fantôme.</strong> Interdire sans proposer d'alternative pousse les usages dans l'ombre.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Confondre présence humaine et contrôle humain.</strong></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Évaluer une fois, puis oublier.</strong> Modèles, données et usages évoluent.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Faire confiance sur parole au fournisseur.</strong> Demandez les preuves.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Attendre la dernière échéance.</strong> Bâtir un inventaire, une documentation et des processus prend des mois.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Sur-promettre.</strong> Affirmer qu'un système est « sans biais » ou « 100 % fiable » est faux et se retournera contre vous.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">FAQ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Qu'est-ce que l'IA de confiance ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>C'est une IA licite, éthique et robuste : elle respecte le droit, les droits fondamentaux et fonctionne de manière fiable et sûre. Concrètement, son fonctionnement peut être expliqué, contrôlé par des humains, audité et corrigé.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Le règlement européen sur l'IA concerne-t-il les PME ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Oui. Il s'applique à toute organisation qui fournit ou utilise un système d'IA dans l'Union européenne, quelle que soit sa taille. Les obligations dépendent du niveau de risque de l'usage, et des aménagements sont prévus pour les petites structures.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Comment savoir si mon système d'IA est à haut risque ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Il faut examiner sa finalité : le règlement liste des domaines sensibles comme l'emploi, l'éducation, l'accès au crédit ou aux services essentiels, ainsi que les composants de sécurité de produits réglementés. Si l'usage relève de ces catégories, une analyse approfondie s'impose.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Utiliser un assistant d'IA générative en entreprise crée-t-il des obligations ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Oui : former les utilisateurs, protéger les données saisies, respecter le RGPD et, selon les cas, informer les personnes qui interagissent avec le système ou signaler les contenus générés. Une politique d'usage interne est le minimum.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Quelle est la différence entre fournisseur et déployeur ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Le fournisseur met un système d'IA sur le marché sous son nom ; le déployeur l'utilise dans son activité. Le fournisseur porte les obligations de conception, le déployeur celles d'usage, de supervision et d'information.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">La certification ISO/IEC 42001 est-elle obligatoire ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Non. C'est une démarche volontaire. Elle structure la gouvernance et constitue un argument de confiance auprès des clients, mais elle ne remplace pas la conformité au règlement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Par où commencer une démarche d'IA de confiance ?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Par l'inventaire des usages. Sans savoir quels systèmes sont utilisés, par qui et pour quoi, aucune classification de risque ni aucun contrôle n'est possible.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Conclusion : la confiance est un actif qui se construit</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>L'IA de confiance n'est pas un frein à l'innovation. C'est ce qui permet de déployer l'IA là où elle a le plus de valeur, c'est-à-dire dans les décisions qui comptent, sans exposer l'organisation à un incident qui ruinerait des années d'efforts. Les entreprises qui s'y prennent tôt transforment une contrainte en argument commercial : elles répondent aux questionnaires de leurs clients, rassurent leurs salariés et abordent les contrôles sereinement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>La première étape est à la portée de toute organisation : dresser l'inventaire de ses usages de l'IA et les classer par niveau de risque. Trust AI vous aide à mener ce diagnostic, à structurer votre gouvernance et à produire les preuves que vos interlocuteurs attendent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce que l'IA de confiance ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est une IA licite, éthique et robuste : elle respecte le droit, les droits fondamentaux et fonctionne de manière fiable et sûre. Concrètement, son fonctionnement peut être expliqué, contrôlé par des humains, audité et corrigé."}}, {"@type": "Question", "name": "Le règlement européen sur l'IA concerne-t-il les PME ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il s'applique à toute organisation qui fournit ou utilise un système d'IA dans l'Union européenne, quelle que soit sa taille. Les obligations dépendent du niveau de risque de l'usage, et des aménagements sont prévus pour les petites structures."}}, {"@type": "Question", "name": "Comment savoir si mon système d'IA est à haut risque ?", "acceptedAnswer": {"@type": "Answer", "text": "Il faut examiner sa finalité : le règlement liste des domaines sensibles comme l'emploi, l'éducation, l'accès au crédit ou aux services essentiels, ainsi que les composants de sécurité de produits réglementés. Si l'usage relève de ces catégories, une analyse approfondie s'impose."}}, {"@type": "Question", "name": "Utiliser un assistant d'IA générative en entreprise crée-t-il des obligations ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : former les utilisateurs, protéger les données saisies, respecter le RGPD et, selon les cas, informer les personnes qui interagissent avec le système ou signaler les contenus générés. Une politique d'usage interne est le minimum."}}, {"@type": "Question", "name": "Quelle est la différence entre fournisseur et déployeur ?", "acceptedAnswer": {"@type": "Answer", "text": "Le fournisseur met un système d'IA sur le marché sous son nom ; le déployeur l'utilise dans son activité. Le fournisseur porte les obligations de conception, le déployeur celles d'usage, de supervision et d'information."}}, {"@type": "Question", "name": "La certification ISO/IEC 42001 est-elle obligatoire ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. C'est une démarche volontaire. Elle structure la gouvernance et constitue un argument de confiance auprès des clients, mais elle ne remplace pas la conformité au règlement."}}, {"@type": "Question", "name": "Par où commencer une démarche d'IA de confiance ?", "acceptedAnswer": {"@type": "Answer", "text": "Par l'inventaire des usages. Sans savoir quels systèmes sont utilisés, par qui et pour quoi, aucune classification de risque ni aucun contrôle n'est possible."}}]}</script>
+<!-- /wp:html -->]]></content:encoded>
+<excerpt:encoded><![CDATA[IA de confiance en 2027 : AI Act, gestion des risques, transparence, audit et gouvernance. La méthode pas à pas pour déployer une IA fiable et conforme.]]></excerpt:encoded>
+<wp:post_id>202700</wp:post_id>
+<wp:post_date><![CDATA[2026-12-25 09:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-12-25 08:00:00]]></wp:post_date_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[ia-de-confiance-2027-guide-conformite-gouvernance]]></wp:post_name>
+<wp:status><![CDATA[draft]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[post]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="post_tag" nicename="ia-de-confiance-2027"><![CDATA[IA de confiance 2027]]></category>
+<category domain="post_tag" nicename="ai-act"><![CDATA[AI Act]]></category>
+<category domain="post_tag" nicename="conformit-ia"><![CDATA[conformité IA]]></category>
+<category domain="post_tag" nicename="gouvernance-ia"><![CDATA[gouvernance IA]]></category>
+<category domain="post_tag" nicename="audit-ia"><![CDATA[audit IA]]></category>
+<category domain="post_tag" nicename="ia-responsable"><![CDATA[IA responsable]]></category>
+<category domain="post_tag" nicename="gestion-des-risques-ia"><![CDATA[gestion des risques IA]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_yoast_wpseo_title]]></wp:meta_key><wp:meta_value><![CDATA[IA de confiance en 2027 : guide de conformité et gouvernance]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_yoast_wpseo_metadesc]]></wp:meta_key><wp:meta_value><![CDATA[IA de confiance en 2027 : AI Act, gestion des risques, transparence, audit et gouvernance. La méthode pas à pas pour déployer une IA fiable et conforme.]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_yoast_wpseo_focuskw]]></wp:meta_key><wp:meta_value><![CDATA[IA de confiance 2027]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[rank_math_title]]></wp:meta_key><wp:meta_value><![CDATA[IA de confiance en 2027 : guide de conformité et gouvernance]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[rank_math_description]]></wp:meta_key><wp:meta_value><![CDATA[IA de confiance en 2027 : AI Act, gestion des risques, transparence, audit et gouvernance. La méthode pas à pas pour déployer une IA fiable et conforme.]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[rank_math_focus_keyword]]></wp:meta_key><wp:meta_value><![CDATA[IA de confiance 2027]]></wp:meta_value></wp:postmeta>
+</item>
+</channel>
+</rss>
